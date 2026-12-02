@@ -1,0 +1,22 @@
+pipeline "deploy-service":
+    branch = "main"
+    dry_run = false
+    max_retries = 3
+
+    stage "lint":
+        image = "golang:1.24"
+        exec:
+            "golangci-lint run"
+
+    stage "test" depends_on ["lint"]:
+        image = "golang:1.24"
+        timeout = 300
+        exec:
+            "go test -v ./..."
+
+    stage "deploy" depends_on ["test"]:
+        image = "alpine/k8s:1.30"
+        timeout = 180
+        when = [[ (branch == "main" || branch == "release") && dry_run == false ]]
+        exec:
+            "kubectl apply -f deploy/"

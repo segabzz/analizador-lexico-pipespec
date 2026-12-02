@@ -1,0 +1,212 @@
+{
+  "kind": "Program",
+  "pipelines": [
+    {
+      "column": 1,
+      "kind": "PipelineDecl",
+      "line": 1,
+      "name": "deploy-service",
+      "stages": [
+        {
+          "column": 5,
+          "depends_on": [],
+          "kind": "StageDecl",
+          "line": 6,
+          "name": "lint",
+          "properties": [
+            {
+              "column": 9,
+              "kind": "ImageStmt",
+              "line": 7,
+              "value": "golang:1.24"
+            },
+            {
+              "column": 9,
+              "commands": [
+                "golangci-lint run"
+              ],
+              "kind": "ExecBlock",
+              "line": 8
+            }
+          ]
+        },
+        {
+          "column": 5,
+          "depends_on": [
+            "lint"
+          ],
+          "kind": "StageDecl",
+          "line": 11,
+          "name": "test",
+          "properties": [
+            {
+              "column": 9,
+              "kind": "ImageStmt",
+              "line": 12,
+              "value": "golang:1.24"
+            },
+            {
+              "column": 9,
+              "kind": "TimeoutStmt",
+              "line": 13,
+              "value": 300
+            },
+            {
+              "column": 9,
+              "commands": [
+                "go test -v ./..."
+              ],
+              "kind": "ExecBlock",
+              "line": 14
+            }
+          ]
+        },
+        {
+          "column": 5,
+          "depends_on": [
+            "test"
+          ],
+          "kind": "StageDecl",
+          "line": 17,
+          "name": "deploy",
+          "properties": [
+            {
+              "column": 9,
+              "kind": "ImageStmt",
+              "line": 18,
+              "value": "alpine/k8s:1.30"
+            },
+            {
+              "column": 9,
+              "kind": "TimeoutStmt",
+              "line": 19,
+              "value": 180
+            },
+            {
+              "column": 9,
+              "condition": {
+                "column": 16,
+                "expr": {
+                  "column": 61,
+                  "kind": "InfixExpression",
+                  "left": {
+                    "column": 37,
+                    "kind": "InfixExpression",
+                    "left": {
+                      "column": 27,
+                      "kind": "InfixExpression",
+                      "left": {
+                        "column": 20,
+                        "kind": "Identifier",
+                        "line": 20,
+                        "value": "branch"
+                      },
+                      "line": 20,
+                      "operator": "==",
+                      "right": {
+                        "column": 30,
+                        "kind": "StringLiteral",
+                        "line": 20,
+                        "value": "main"
+                      }
+                    },
+                    "line": 20,
+                    "operator": "||",
+                    "right": {
+                      "column": 47,
+                      "kind": "InfixExpression",
+                      "left": {
+                        "column": 40,
+                        "kind": "Identifier",
+                        "line": 20,
+                        "value": "branch"
+                      },
+                      "line": 20,
+                      "operator": "==",
+                      "right": {
+                        "column": 50,
+                        "kind": "StringLiteral",
+                        "line": 20,
+                        "value": "release"
+                      }
+                    }
+                  },
+                  "line": 20,
+                  "operator": "\u0026\u0026",
+                  "right": {
+                    "column": 72,
+                    "kind": "InfixExpression",
+                    "left": {
+                      "column": 64,
+                      "kind": "Identifier",
+                      "line": 20,
+                      "value": "dry_run"
+                    },
+                    "line": 20,
+                    "operator": "==",
+                    "right": {
+                      "column": 75,
+                      "kind": "BooleanLiteral",
+                      "line": 20,
+                      "value": false
+                    }
+                  }
+                },
+                "kind": "GuardExpression",
+                "line": 20
+              },
+              "kind": "WhenStmt",
+              "line": 20
+            },
+            {
+              "column": 9,
+              "commands": [
+                "kubectl apply -f deploy/"
+              ],
+              "kind": "ExecBlock",
+              "line": 21
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "column": 5,
+          "kind": "VarAssignStmt",
+          "line": 2,
+          "name": "branch",
+          "value": {
+            "column": 14,
+            "kind": "StringLiteral",
+            "line": 2,
+            "value": "main"
+          }
+        },
+        {
+          "column": 5,
+          "kind": "VarAssignStmt",
+          "line": 3,
+          "name": "dry_run",
+          "value": {
+            "column": 15,
+            "kind": "BooleanLiteral",
+            "line": 3,
+            "value": false
+          }
+        },
+        {
+          "column": 5,
+          "kind": "VarAssignStmt",
+          "line": 4,
+          "name": "max_retries",
+          "value": {
+            "column": 19,
+            "kind": "IntegerLiteral",
+            "line": 4,
+            "value": 3
+          }
+        }
+      ]
+    }
+  ]
+}

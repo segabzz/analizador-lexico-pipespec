@@ -1,0 +1,8 @@
+# Errores léxicos 1: símbolos desconocidos e identificadores/literales inválidos
+pipeline "errores-simbolos":
+    stage "a":
+        image = "golang:1.24"
+        costo = $
+        mail = @var
+        build = 123abc
+        timeout = 60

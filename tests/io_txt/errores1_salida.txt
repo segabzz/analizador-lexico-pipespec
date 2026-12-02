@@ -1,0 +1,41 @@
+=== CATÁLOGO DE TOKENS RECONOCIDOS ===
+#    CATEGORÍA LÉXICA     TOKEN             LEXEMA                    POS (L:C)  DESCRIPCIÓN SINTÁCTICA
+---  -------------------  ----------------  ------------------------  ---------  -------------------------------------------------------
+1    Palabras Reservadas  PIPELINE          pipeline                  2:1        Inicia la declaración global del flujo de CI/CD.
+2    Literales            STRING            "errores-simbolos"        2:10       Cadena de texto entrecomillada (nombres, rutas, imágenes).
+3    Delimitadores        COLON             :                         2:28       Delimitador de apertura de bloque tras directivas.
+4    Control Virtual      NEWLINE           \n                        2:29       Final formal de sentencia lógica.
+5    Control Virtual      INDENT            Virtual                   3:1        Incremento en la pila de indentación de bloque.
+6    Palabras Reservadas  STAGE             stage                     3:5        Define una unidad de trabajo o etapa dentro del pipeline.
+7    Literales            STRING            "a"                       3:11       Cadena de texto entrecomillada (nombres, rutas, imágenes).
+8    Delimitadores        COLON             :                         3:14       Delimitador de apertura de bloque tras directivas.
+9    Control Virtual      NEWLINE           \n                        3:15       Final formal de sentencia lógica.
+10   Control Virtual      INDENT            Virtual                   4:1        Incremento en la pila de indentación de bloque.
+11   Palabras Reservadas  IMAGE             image                     4:9        Especifica el contenedor o imagen de ejecución.
+12   Operadores           ASSIGN            =                         4:15       Operador de asignación clave-valor en propiedades.
+13   Literales            STRING            "golang:1.24"             4:17       Cadena de texto entrecomillada (nombres, rutas, imágenes).
+14   Control Virtual      NEWLINE           \n                        4:30       Final formal de sentencia lógica.
+15   Identificadores      IDENT             costo                     5:9        Variable de entorno o contexto evaluada.
+16   Operadores           ASSIGN            =                         5:15       Operador de asignación clave-valor en propiedades.
+17   Especiales           ILLEGAL           carácter no reconoci...   5:17       Carácter o secuencia léxica no válida.
+18   Control Virtual      NEWLINE           \n                        5:18       Final formal de sentencia lógica.
+19   Identificadores      IDENT             mail                      6:9        Variable de entorno o contexto evaluada.
+20   Operadores           ASSIGN            =                         6:14       Operador de asignación clave-valor en propiedades.
+21   Especiales           ILLEGAL           carácter no reconoci...   6:16       Carácter o secuencia léxica no válida.
+22   Identificadores      IDENT             var                       6:17       Variable de entorno o contexto evaluada.
+23   Control Virtual      NEWLINE           \n                        6:20       Final formal de sentencia lógica.
+24   Identificadores      IDENT             build                     7:9        Variable de entorno o contexto evaluada.
+25   Operadores           ASSIGN            =                         7:15       Operador de asignación clave-valor en propiedades.
+26   Especiales           ILLEGAL           literal entero o iden...  7:17       Carácter o secuencia léxica no válida.
+27   Control Virtual      NEWLINE           \n                        7:23       Final formal de sentencia lógica.
+28   Palabras Reservadas  TIMEOUT           timeout                   8:9        Tiempo límite de ejecución en segundos.
+29   Operadores           ASSIGN            =                         8:17       Operador de asignación clave-valor en propiedades.
+30   Literales            INTEGER           60                        8:19       Valor numérico entero positivo (duraciones).
+31   Control Virtual      NEWLINE           \n                        8:21       Final formal de sentencia lógica.
+32   Control Virtual      DEDENT            Virtual                   9:1        Decremento en la pila de indentación de bloque.
+33   Control Virtual      DEDENT            Virtual                   9:1        Decremento en la pila de indentación de bloque.
+
+=== ERRORES LÉXICOS ===
+[Error Léxico] Línea 5, Col 17: carácter no reconocido '$'
+[Error Léxico] Línea 6, Col 16: carácter no reconocido '@'
+[Error Léxico] Línea 7, Col 17: literal entero o identificador inválido "123abc"

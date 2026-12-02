@@ -1,0 +1,70 @@
+(* ========================================================================== *)
+(* Especificación Léxica y Gramática EBNF — Lenguaje PipeSpec                 *)
+(* Materia: Programación de Sistemas Base I — UAT                             *)
+(* ========================================================================== *)
+
+(* 1. Gramática Libre de Contexto (EBNF) *)
+
+Program        = { PipelineDecl } EOF ;
+
+PipelineDecl   = "pipeline" STRING ":" NEWLINE
+                 INDENT { VarAssignStmt } { StageDecl } DEDENT ;
+
+VarAssignStmt  = IDENT "=" ( STRING | INTEGER | BOOLEAN | Expression ) NEWLINE ;
+
+StageDecl      = "stage" STRING [ "depends_on" "[" [ STRING { "," STRING } ] "]" ] ":" NEWLINE
+                 INDENT { StageProperty } DEDENT ;
+
+StageProperty  = ImageStmt | TimeoutStmt | WhenStmt | ExecBlock ;
+ImageStmt      = "image" "=" STRING NEWLINE ;
+TimeoutStmt    = "timeout" "=" INTEGER NEWLINE ;
+WhenStmt       = "when" "=" "[[" Expression "]]" NEWLINE ;
+ExecBlock      = "exec" ":" NEWLINE INDENT STRING NEWLINE { STRING NEWLINE } DEDENT ;
+
+Expression     = LogicalOrExpr ;
+LogicalOrExpr  = LogicalAndExpr { "||" LogicalAndExpr } ;
+LogicalAndExpr = EqualityExpr { "&&" EqualityExpr } ;
+EqualityExpr   = PrimaryExpr [ ( "==" | "!=" ) PrimaryExpr ] ;
+PrimaryExpr    = IDENT | STRING | INTEGER | BOOLEAN | "(" Expression ")" ;
+
+
+(* 2. Reglas Léxicas (Expresiones Regulares Equivalentes) *)
+
+(* Palabras Reservadas *)
+PIPELINE         = "pipeline" ;
+STAGE            = "stage" ;
+DEPENDS_ON       = "depends_on" ;
+IMAGE            = "image" ;
+TIMEOUT          = "timeout" | "Timeout" ;
+WHEN             = "when" ;
+EXEC             = "exec" ;
+
+(* Literales e Identificadores *)
+BOOLEAN          = "true" | "false" ;
+IDENT            = /[a-zA-Z_][a-zA-Z0-9_]*/ ;
+INTEGER          = /[0-9]+/ ;                  (* Error ILLEGAL si le sigue [a-zA-Z_], ej. 123abc *)
+STRING           = /"([^"\\\r\n]|\\[nt"\\])*"/ ; (* Soporta también comillas tipográficas “ ” *)
+
+(* Operadores *)
+EQ               = "==" ;
+NEQ              = "!=" ;
+ASSIGN           = "=" ;
+AND              = "&&" ;
+OR               = "||" ;
+
+(* Delimitadores *)
+DOUBLE_LBRACKET  = "[[" ;
+DOUBLE_RBRACKET  = "]]" ;
+LBRACKET         = "[" ;
+RBRACKET         = "]" ;
+LPAREN           = "(" ;
+RPAREN           = ")" ;
+COLON            = ":" ;
+COMMA            = "," ;
+
+(* Control Virtual y Comentarios *)
+NEWLINE          = "\n" ;
+INDENT           = (* incremento de nivel en pila de indentación *) ;
+DEDENT           = (* decremento de nivel en pila de indentación *) ;
+WHITESPACE       = /[ \t\r]+/ ;                (* ignorado dentro de línea *)
+COMMENT          = /#[^\n]*/ ;                 (* ignorado hasta fin de línea *)

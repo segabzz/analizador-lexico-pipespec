@@ -1,0 +1,21 @@
+# Binarios compilados
+/pipespec
+/pipespec.exe
+*.exe
+*.test
+*.out
+
+# Salidas de cobertura y pruebas
+coverage.out
+*.prof
+
+# Editores y sistema operativo
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Carpeta de dependencias/builds locales
+bin/
+dist/

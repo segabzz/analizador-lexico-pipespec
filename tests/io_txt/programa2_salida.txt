@@ -1,0 +1,133 @@
+=== CATÁLOGO DE TOKENS RECONOCIDOS ===
+#    CATEGORÍA LÉXICA     TOKEN             LEXEMA                    POS (L:C)  DESCRIPCIÓN SINTÁCTICA
+---  -------------------  ----------------  ------------------------  ---------  -------------------------------------------------------
+1    Palabras Reservadas  PIPELINE          pipeline                  2:1        Inicia la declaración global del flujo de CI/CD.
+2    Literales            STRING            "fullstack-release"       2:10       Cadena de texto entrecomillada (nombres, rutas, imágenes).
+3    Delimitadores        COLON             :                         2:29       Delimitador de apertura de bloque tras directivas.
+4    Control Virtual      NEWLINE           \n                        2:30       Final formal de sentencia lógica.
+5    Control Virtual      INDENT            Virtual                   3:1        Incremento en la pila de indentación de bloque.
+6    Identificadores      IDENT             env                       3:5        Variable de entorno o contexto evaluada.
+7    Operadores           ASSIGN            =                         3:9        Operador de asignación clave-valor en propiedades.
+8    Literales            STRING            "staging"                 3:11       Cadena de texto entrecomillada (nombres, rutas, imágenes).
+9    Control Virtual      NEWLINE           \n                        3:20       Final formal de sentencia lógica.
+10   Identificadores      IDENT             force                     4:5        Variable de entorno o contexto evaluada.
+11   Operadores           ASSIGN            =                         4:11       Operador de asignación clave-valor en propiedades.
+12   Literales            BOOLEAN           true                      4:13       Literal lógico de estado para guardas.
+13   Control Virtual      NEWLINE           \n                        4:17       Final formal de sentencia lógica.
+14   Palabras Reservadas  STAGE             stage                     6:5        Define una unidad de trabajo o etapa dentro del pipeline.
+15   Literales            STRING            "lint"                    6:11       Cadena de texto entrecomillada (nombres, rutas, imágenes).
+16   Delimitadores        COLON             :                         6:17       Delimitador de apertura de bloque tras directivas.
+17   Control Virtual      NEWLINE           \n                        6:18       Final formal de sentencia lógica.
+18   Control Virtual      INDENT            Virtual                   7:1        Incremento en la pila de indentación de bloque.
+19   Palabras Reservadas  IMAGE             image                     7:9        Especifica el contenedor o imagen de ejecución.
+20   Operadores           ASSIGN            =                         7:15       Operador de asignación clave-valor en propiedades.
+21   Literales            STRING            "node:22-alpine"          7:17       Cadena de texto entrecomillada (nombres, rutas, imágenes).
+22   Control Virtual      NEWLINE           \n                        7:33       Final formal de sentencia lógica.
+23   Palabras Reservadas  TIMEOUT           timeout                   8:9        Tiempo límite de ejecución en segundos.
+24   Operadores           ASSIGN            =                         8:17       Operador de asignación clave-valor en propiedades.
+25   Literales            INTEGER           120                       8:19       Valor numérico entero positivo (duraciones).
+26   Control Virtual      NEWLINE           \n                        8:22       Final formal de sentencia lógica.
+27   Palabras Reservadas  EXEC              exec                      9:9        Encabezado del bloque de comandos a ejecutar.
+28   Delimitadores        COLON             :                         9:13       Delimitador de apertura de bloque tras directivas.
+29   Control Virtual      NEWLINE           \n                        9:14       Final formal de sentencia lógica.
+30   Control Virtual      INDENT            Virtual                   10:1       Incremento en la pila de indentación de bloque.
+31   Literales            STRING            "npm ci"                  10:13      Cadena de texto entrecomillada (nombres, rutas, imágenes).
+32   Control Virtual      NEWLINE           \n                        10:21      Final formal de sentencia lógica.
+33   Literales            STRING            "npm run lint"            11:13      Cadena de texto entrecomillada (nombres, rutas, imágenes).
+34   Control Virtual      NEWLINE           \n                        11:27      Final formal de sentencia lógica.
+35   Control Virtual      DEDENT            Virtual                   13:1       Decremento en la pila de indentación de bloque.
+36   Control Virtual      DEDENT            Virtual                   13:1       Decremento en la pila de indentación de bloque.
+37   Palabras Reservadas  STAGE             stage                     13:5       Define una unidad de trabajo o etapa dentro del pipeline.
+38   Literales            STRING            "unit-tests"              13:11      Cadena de texto entrecomillada (nombres, rutas, imágenes).
+39   Delimitadores        COLON             :                         13:23      Delimitador de apertura de bloque tras directivas.
+40   Control Virtual      NEWLINE           \n                        13:24      Final formal de sentencia lógica.
+41   Control Virtual      INDENT            Virtual                   14:1       Incremento en la pila de indentación de bloque.
+42   Palabras Reservadas  IMAGE             image                     14:9       Especifica el contenedor o imagen de ejecución.
+43   Operadores           ASSIGN            =                         14:15      Operador de asignación clave-valor en propiedades.
+44   Literales            STRING            "golang:1.24"             14:17      Cadena de texto entrecomillada (nombres, rutas, imágenes).
+45   Control Virtual      NEWLINE           \n                        14:30      Final formal de sentencia lógica.
+46   Palabras Reservadas  TIMEOUT           timeout                   15:9       Tiempo límite de ejecución en segundos.
+47   Operadores           ASSIGN            =                         15:17      Operador de asignación clave-valor en propiedades.
+48   Literales            INTEGER           300                       15:19      Valor numérico entero positivo (duraciones).
+49   Control Virtual      NEWLINE           \n                        15:22      Final formal de sentencia lógica.
+50   Palabras Reservadas  EXEC              exec                      16:9       Encabezado del bloque de comandos a ejecutar.
+51   Delimitadores        COLON             :                         16:13      Delimitador de apertura de bloque tras directivas.
+52   Control Virtual      NEWLINE           \n                        16:14      Final formal de sentencia lógica.
+53   Control Virtual      INDENT            Virtual                   17:1       Incremento en la pila de indentación de bloque.
+54   Literales            STRING            "go test -race ./..."     17:13      Cadena de texto entrecomillada (nombres, rutas, imágenes).
+55   Control Virtual      NEWLINE           \n                        17:34      Final formal de sentencia lógica.
+56   Control Virtual      DEDENT            Virtual                   19:1       Decremento en la pila de indentación de bloque.
+57   Control Virtual      DEDENT            Virtual                   19:1       Decremento en la pila de indentación de bloque.
+58   Palabras Reservadas  STAGE             stage                     19:5       Define una unidad de trabajo o etapa dentro del pipeline.
+59   Literales            STRING            "build"                   19:11      Cadena de texto entrecomillada (nombres, rutas, imágenes).
+60   Palabras Reservadas  DEPENDS_ON        depends_on                19:19      Cláusula opcional que establece el grafo de dependencias de una etapa.
+61   Delimitadores        LBRACKET          [                         19:30      Apertura de lista de dependencias.
+62   Literales            STRING            "lint"                    19:31      Cadena de texto entrecomillada (nombres, rutas, imágenes).
+63   Delimitadores        COMMA             ,                         19:37      Separador de elementos en listas de dependencias.
+64   Literales            STRING            "unit-tests"              19:39      Cadena de texto entrecomillada (nombres, rutas, imágenes).
+65   Delimitadores        RBRACKET          ]                         19:51      Cierre de lista de dependencias.
+66   Delimitadores        COLON             :                         19:52      Delimitador de apertura de bloque tras directivas.
+67   Control Virtual      NEWLINE           \n                        19:53      Final formal de sentencia lógica.
+68   Control Virtual      INDENT            Virtual                   20:1       Incremento en la pila de indentación de bloque.
+69   Palabras Reservadas  IMAGE             image                     20:9       Especifica el contenedor o imagen de ejecución.
+70   Operadores           ASSIGN            =                         20:15      Operador de asignación clave-valor en propiedades.
+71   Literales            STRING            "golang:1.24"             20:17      Cadena de texto entrecomillada (nombres, rutas, imágenes).
+72   Control Virtual      NEWLINE           \n                        20:30      Final formal de sentencia lógica.
+73   Palabras Reservadas  TIMEOUT           timeout                   21:9       Tiempo límite de ejecución en segundos.
+74   Operadores           ASSIGN            =                         21:17      Operador de asignación clave-valor en propiedades.
+75   Literales            INTEGER           420                       21:19      Valor numérico entero positivo (duraciones).
+76   Control Virtual      NEWLINE           \n                        21:22      Final formal de sentencia lógica.
+77   Palabras Reservadas  EXEC              exec                      22:9       Encabezado del bloque de comandos a ejecutar.
+78   Delimitadores        COLON             :                         22:13      Delimitador de apertura de bloque tras directivas.
+79   Control Virtual      NEWLINE           \n                        22:14      Final formal de sentencia lógica.
+80   Control Virtual      INDENT            Virtual                   23:1       Incremento en la pila de indentación de bloque.
+81   Literales            STRING            "go build -o bin/serv...  23:13      Cadena de texto entrecomillada (nombres, rutas, imágenes).
+82   Control Virtual      NEWLINE           \n                        23:50      Final formal de sentencia lógica.
+83   Literales            STRING            "docker build -t regi...  24:13      Cadena de texto entrecomillada (nombres, rutas, imágenes).
+84   Control Virtual      NEWLINE           \n                        24:58      Final formal de sentencia lógica.
+85   Control Virtual      DEDENT            Virtual                   26:1       Decremento en la pila de indentación de bloque.
+86   Control Virtual      DEDENT            Virtual                   26:1       Decremento en la pila de indentación de bloque.
+87   Palabras Reservadas  STAGE             stage                     26:5       Define una unidad de trabajo o etapa dentro del pipeline.
+88   Literales            STRING            "deploy-prod"             26:11      Cadena de texto entrecomillada (nombres, rutas, imágenes).
+89   Palabras Reservadas  DEPENDS_ON        depends_on                26:25      Cláusula opcional que establece el grafo de dependencias de una etapa.
+90   Delimitadores        LBRACKET          [                         26:36      Apertura de lista de dependencias.
+91   Literales            STRING            "build"                   26:37      Cadena de texto entrecomillada (nombres, rutas, imágenes).
+92   Delimitadores        RBRACKET          ]                         26:44      Cierre de lista de dependencias.
+93   Delimitadores        COLON             :                         26:45      Delimitador de apertura de bloque tras directivas.
+94   Control Virtual      NEWLINE           \n                        26:46      Final formal de sentencia lógica.
+95   Control Virtual      INDENT            Virtual                   27:1       Incremento en la pila de indentación de bloque.
+96   Palabras Reservadas  IMAGE             image                     27:9       Especifica el contenedor o imagen de ejecución.
+97   Operadores           ASSIGN            =                         27:15      Operador de asignación clave-valor en propiedades.
+98   Literales            STRING            "alpine/k8s:1.30"         27:17      Cadena de texto entrecomillada (nombres, rutas, imágenes).
+99   Control Virtual      NEWLINE           \n                        27:34      Final formal de sentencia lógica.
+100  Palabras Reservadas  TIMEOUT           timeout                   28:9       Tiempo límite de ejecución en segundos.
+101  Operadores           ASSIGN            =                         28:17      Operador de asignación clave-valor en propiedades.
+102  Literales            INTEGER           180                       28:19      Valor numérico entero positivo (duraciones).
+103  Control Virtual      NEWLINE           \n                        28:22      Final formal de sentencia lógica.
+104  Palabras Reservadas  WHEN              when                      29:9       Guarda lógica condicional para ejecutar la etapa.
+105  Operadores           ASSIGN            =                         29:14      Operador de asignación clave-valor en propiedades.
+106  Delimitadores        DOUBLE_LBRACKET   [[                        29:16      Apertura estricta de guarda de control.
+107  Delimitadores        LPAREN            (                         29:19      Apertura de agrupación en expresiones lógicas.
+108  Identificadores      IDENT             env                       29:20      Variable de entorno o contexto evaluada.
+109  Operadores           EQ                ==                        29:24      Comparación relacional de igualdad en guardas.
+110  Literales            STRING            "production"              29:27      Cadena de texto entrecomillada (nombres, rutas, imágenes).
+111  Operadores           OR                ||                        29:40      Disyunción lógica en expresiones condicionales.
+112  Identificadores      IDENT             force                     29:43      Variable de entorno o contexto evaluada.
+113  Operadores           EQ                ==                        29:49      Comparación relacional de igualdad en guardas.
+114  Literales            BOOLEAN           true                      29:52      Literal lógico de estado para guardas.
+115  Delimitadores        RPAREN            )                         29:56      Cierre de agrupación en expresiones lógicas.
+116  Operadores           AND               &&                        29:58      Conjunción lógica en expresiones condicionales.
+117  Identificadores      IDENT             env                       29:61      Variable de entorno o contexto evaluada.
+118  Operadores           NEQ               !=                        29:65      Comparación relacional de desigualdad en guardas.
+119  Literales            STRING            "dev"                     29:68      Cadena de texto entrecomillada (nombres, rutas, imágenes).
+120  Delimitadores        DOUBLE_RBRACKET   ]]                        29:74      Cierre estricto de guarda de control.
+121  Control Virtual      NEWLINE           \n                        29:76      Final formal de sentencia lógica.
+122  Palabras Reservadas  EXEC              exec                      30:9       Encabezado del bloque de comandos a ejecutar.
+123  Delimitadores        COLON             :                         30:13      Delimitador de apertura de bloque tras directivas.
+124  Control Virtual      NEWLINE           \n                        30:14      Final formal de sentencia lógica.
+125  Control Virtual      INDENT            Virtual                   31:1       Incremento en la pila de indentación de bloque.
+126  Literales            STRING            "kubectl apply -f k8s...  31:13      Cadena de texto entrecomillada (nombres, rutas, imágenes).
+127  Control Virtual      NEWLINE           \n                        31:51      Final formal de sentencia lógica.
+128  Control Virtual      DEDENT            Virtual                   32:1       Decremento en la pila de indentación de bloque.
+129  Control Virtual      DEDENT            Virtual                   32:1       Decremento en la pila de indentación de bloque.
+130  Control Virtual      DEDENT            Virtual                   32:1       Decremento en la pila de indentación de bloque.

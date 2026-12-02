@@ -1,0 +1,73 @@
+=== CATÁLOGO DE TOKENS RECONOCIDOS ===
+#    CATEGORÍA LÉXICA     TOKEN             LEXEMA                    POS (L:C)  DESCRIPCIÓN SINTÁCTICA
+---  -------------------  ----------------  ------------------------  ---------  -------------------------------------------------------
+1    Palabras Reservadas  PIPELINE          pipeline                  2:1        Inicia la declaración global del flujo de CI/CD.
+2    Literales            STRING            "errores-operadores"      2:10       Cadena de texto entrecomillada (nombres, rutas, imágenes).
+3    Delimitadores        COLON             :                         2:30       Delimitador de apertura de bloque tras directivas.
+4    Control Virtual      NEWLINE           \n                        2:31       Final formal de sentencia lógica.
+5    Control Virtual      INDENT            Virtual                   3:1        Incremento en la pila de indentación de bloque.
+6    Palabras Reservadas  STAGE             stage                     3:5        Define una unidad de trabajo o etapa dentro del pipeline.
+7    Literales            STRING            "a"                       3:11       Cadena de texto entrecomillada (nombres, rutas, imágenes).
+8    Delimitadores        COLON             :                         3:14       Delimitador de apertura de bloque tras directivas.
+9    Control Virtual      NEWLINE           \n                        3:15       Final formal de sentencia lógica.
+10   Control Virtual      INDENT            Virtual                   4:1        Incremento en la pila de indentación de bloque.
+11   Palabras Reservadas  IMAGE             image                     4:9        Especifica el contenedor o imagen de ejecución.
+12   Operadores           ASSIGN            =                         4:15       Operador de asignación clave-valor en propiedades.
+13   Literales            STRING            "golang:1.24"             4:17       Cadena de texto entrecomillada (nombres, rutas, imágenes).
+14   Control Virtual      NEWLINE           \n                        4:30       Final formal de sentencia lógica.
+15   Palabras Reservadas  TIMEOUT           timeout                   5:9        Tiempo límite de ejecución en segundos.
+16   Operadores           ASSIGN            =                         5:17       Operador de asignación clave-valor en propiedades.
+17   Literales            INTEGER           3                         5:19       Valor numérico entero positivo (duraciones).
+18   Especiales           ILLEGAL           carácter no reconoci...   5:20       Carácter o secuencia léxica no válida.
+19   Literales            INTEGER           5                         5:21       Valor numérico entero positivo (duraciones).
+20   Control Virtual      NEWLINE           \n                        5:22       Final formal de sentencia lógica.
+21   Palabras Reservadas  WHEN              when                      6:9        Guarda lógica condicional para ejecutar la etapa.
+22   Operadores           ASSIGN            =                         6:14       Operador de asignación clave-valor en propiedades.
+23   Delimitadores        DOUBLE_LBRACKET   [[                        6:16       Apertura estricta de guarda de control.
+24   Identificadores      IDENT             a                         6:19       Variable de entorno o contexto evaluada.
+25   Operadores           EQ                ==                        6:21       Comparación relacional de igualdad en guardas.
+26   Identificadores      IDENT             b                         6:24       Variable de entorno o contexto evaluada.
+27   Especiales           ILLEGAL           operador incompleto '...  6:26       Carácter o secuencia léxica no válida.
+28   Identificadores      IDENT             c                         6:28       Variable de entorno o contexto evaluada.
+29   Operadores           EQ                ==                        6:30       Comparación relacional de igualdad en guardas.
+30   Identificadores      IDENT             d                         6:33       Variable de entorno o contexto evaluada.
+31   Delimitadores        DOUBLE_RBRACKET   ]]                        6:35       Cierre estricto de guarda de control.
+32   Control Virtual      NEWLINE           \n                        6:37       Final formal de sentencia lógica.
+33   Palabras Reservadas  WHEN              when                      7:9        Guarda lógica condicional para ejecutar la etapa.
+34   Operadores           ASSIGN            =                         7:14       Operador de asignación clave-valor en propiedades.
+35   Delimitadores        DOUBLE_LBRACKET   [[                        7:16       Apertura estricta de guarda de control.
+36   Identificadores      IDENT             a                         7:19       Variable de entorno o contexto evaluada.
+37   Operadores           EQ                ==                        7:21       Comparación relacional de igualdad en guardas.
+38   Identificadores      IDENT             b                         7:24       Variable de entorno o contexto evaluada.
+39   Especiales           ILLEGAL           operador incompleto '...  7:26       Carácter o secuencia léxica no válida.
+40   Identificadores      IDENT             c                         7:28       Variable de entorno o contexto evaluada.
+41   Operadores           EQ                ==                        7:30       Comparación relacional de igualdad en guardas.
+42   Identificadores      IDENT             d                         7:33       Variable de entorno o contexto evaluada.
+43   Delimitadores        DOUBLE_RBRACKET   ]]                        7:35       Cierre estricto de guarda de control.
+44   Control Virtual      NEWLINE           \n                        7:37       Final formal de sentencia lógica.
+45   Palabras Reservadas  WHEN              when                      8:9        Guarda lógica condicional para ejecutar la etapa.
+46   Operadores           ASSIGN            =                         8:14       Operador de asignación clave-valor en propiedades.
+47   Delimitadores        DOUBLE_LBRACKET   [[                        8:16       Apertura estricta de guarda de control.
+48   Especiales           ILLEGAL           carácter inesperado ...   8:19       Carácter o secuencia léxica no válida.
+49   Identificadores      IDENT             activo                    8:20       Variable de entorno o contexto evaluada.
+50   Delimitadores        DOUBLE_RBRACKET   ]]                        8:27       Cierre estricto de guarda de control.
+51   Control Virtual      NEWLINE           \n                        8:29       Final formal de sentencia lógica.
+52   Identificadores      IDENT             name                      9:9        Variable de entorno o contexto evaluada.
+53   Operadores           ASSIGN            =                         9:14       Operador de asignación clave-valor en propiedades.
+54   Especiales           ILLEGAL           cadena de texto sin c...  9:16       Carácter o secuencia léxica no válida.
+55   Control Virtual      NEWLINE           \n                        9:27       Final formal de sentencia lógica.
+56   Control Virtual      DEDENT            Virtual                   10:1       Decremento en la pila de indentación de bloque.
+57   Control Virtual      DEDENT            Virtual                   10:1       Decremento en la pila de indentación de bloque.
+58   Especiales           ILLEGAL           indentación inconsis...   10:1       Carácter o secuencia léxica no válida.
+59   Palabras Reservadas  IMAGE             image                     10:3       Especifica el contenedor o imagen de ejecución.
+60   Operadores           ASSIGN            =                         10:9       Operador de asignación clave-valor en propiedades.
+61   Literales            STRING            "indentacion-mala"        10:11      Cadena de texto entrecomillada (nombres, rutas, imágenes).
+62   Control Virtual      NEWLINE           \n                        10:29      Final formal de sentencia lógica.
+
+=== ERRORES LÉXICOS ===
+[Error Léxico] Línea 5, Col 20: carácter no reconocido '.'
+[Error Léxico] Línea 6, Col 26: operador incompleto '&' (se esperaba '&&')
+[Error Léxico] Línea 7, Col 26: operador incompleto '|' (se esperaba '||')
+[Error Léxico] Línea 8, Col 19: carácter inesperado '!' (¿quiso decir '!='?)
+[Error Léxico] Línea 9, Col 16: cadena de texto sin cerrar antes del fin de línea
+[Error Léxico] Línea 10, Col 1: indentación inconsistente: nivel 2 no coincide con ningún bloque previo

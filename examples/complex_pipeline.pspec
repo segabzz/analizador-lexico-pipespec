@@ -1,0 +1,29 @@
+# Pipeline avanzado con múltiples dependencias, operadores lógicos y varios comandos
+pipeline "fullstack-release":
+    stage "lint":
+        image = "node:22-alpine"
+        timeout = 120
+        exec:
+            "npm ci"
+            "npm run lint"
+
+    stage "unit-tests":
+        image = "golang:1.24"
+        timeout = 300
+        exec:
+            "go test -race ./..."
+
+    stage "build" depends_on ["lint", "unit-tests"]:
+        image = "golang:1.24"
+        timeout = 420
+        exec:
+            "go build -o bin/server ./cmd/server"
+            "docker build -t registry.local/app:latest ."
+
+    stage "deploy-prod" depends_on ["build"]:
+        image = "alpine/k8s:1.30"
+        timeout = 180
+        when = [[ (branch == "main" || env == "production") && dry_run == false ]]
+        exec:
+            "kubectl apply -f k8s/namespace.yaml"
+            "kubectl apply -f k8s/deployment.yaml"

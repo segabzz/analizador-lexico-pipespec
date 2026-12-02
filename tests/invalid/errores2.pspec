@@ -1,0 +1,10 @@
+# Errores léxicos 2: operadores incompletos, flotantes, cadenas sin cerrar e indentación
+pipeline "errores-operadores":
+    stage "a":
+        image = "golang:1.24"
+        timeout = 3.5
+        when = [[ a == b & c == d ]]
+        when = [[ a == b | c == d ]]
+        when = [[ !activo ]]
+        name = "sin cerrar
+  image = "indentacion-mala"
